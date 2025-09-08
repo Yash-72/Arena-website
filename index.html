@@ -1,0 +1,64 @@
+<!doctype html>
+</main>
+
+
+<footer>
+<small>© <span id="year"></span> Your Studio • Built with HTML, CSS & JS • Replace assets with your game build</small>
+</footer>
+
+
+<script>
+// === CONFIG: replace this with your game's hosted entrypoint (index.html of the build) ===
+const GAME_URL = "https://toughlovearena.com/"; // <- replace with your build path
+
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+
+const playBtn = document.getElementById('playBtn');
+const poster = document.getElementById('poster');
+const gameArea = document.getElementById('gameArea');
+
+
+playBtn.addEventListener('click', ()=>{
+// remove poster and inject iframe for the game (this is the simplest approach)
+poster.style.display = 'none';
+
+
+const iframe = document.createElement('iframe');
+iframe.className = 'game-iframe';
+iframe.src = GAME_URL; // must be same-origin or allow embedding via X-Frame-Options
+iframe.title = 'Web game';
+iframe.loading = 'eager';
+
+
+gameArea.appendChild(iframe);
+
+
+// try request fullscreen for immersive play on user gesture
+setTimeout(()=>{
+if (gameArea.requestFullscreen) gameArea.requestFullscreen().catch(()=>{});
+}, 300);
+});
+
+
+// Simple download handlers -- replace with real files
+document.getElementById('dlZip').addEventListener('click', ()=>{
+window.location.href = '/downloads/game-build.zip';
+});
+document.getElementById('dlExe').addEventListener('click', ()=>{
+window.location.href = '/downloads/game-desktop.zip';
+});
+
+
+// If JavaScript disabled, show message in HTML (this mirrors the real site behaviour)
+// Accessibility: keyboard shortcut hint
+window.addEventListener('keydown', (e)=>{
+if (e.key === 'F1'){
+e.preventDefault();
+alert('Open help: Controls are shown on the right column.');
+}
+});
+</script>
+</body>
+</html>
